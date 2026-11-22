@@ -66,9 +66,9 @@ public class Flywheel {
     public boolean nearTarget(double target){
         return (target - fly.getVelocity()) < 80;
     }
-    public static double Kp = 0.01;
+    public static double Kp = 0.035;
     public static double Kd = 0;
-    public static double Kv = 0;
+    public static double Kv = 0.0029;
     public static double Ks = 0.2;
     public static double minActiveTps = 900;
     public static double maxError = 3;

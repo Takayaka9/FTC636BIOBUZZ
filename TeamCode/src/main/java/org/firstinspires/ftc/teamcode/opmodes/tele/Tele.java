@@ -17,6 +17,7 @@ public class Tele extends BaseOpMode {
     public static double slowSpeed = 0.35; // drive speed multiplier while gamepad1 right bumper is held
     ElapsedTime shootTimer = new ElapsedTime();
     boolean wasShooting = false;
+    public static double shootFeedPower = 0.8;
     public Tele(Alliance a){
         this.a = a;
     }
@@ -73,7 +74,7 @@ public class Tele extends BaseOpMode {
             }
             robot.stop.open().schedule();
             if (shootTimer.seconds() > shootDelay) {
-                robot.intake.in().schedule();     // delay is over, feed the balls
+                robot.intake.setMotorPower(shootFeedPower);     // delay is over, feed the balls
             } else {
                 robot.intake.stop().schedule();   // wait for the stopper to clear
             }
@@ -81,7 +82,7 @@ public class Tele extends BaseOpMode {
             wasShooting = false;
             robot.stop.close().schedule();
             if (gamepad2.right_bumper) {
-                robot.intake.in().schedule();
+                robot.intake.setMotorPower(shootFeedPower);
             } else if (gamepad2.left_trigger > 0.3) {
                 robot.intake.out().schedule();
             } else {
