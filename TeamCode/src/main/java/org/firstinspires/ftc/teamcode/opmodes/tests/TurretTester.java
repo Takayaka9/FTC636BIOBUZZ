@@ -16,7 +16,7 @@ public class TurretTester extends BaseOpMode {
     Turret t;
     Follower f;
     TelemetryManager tm;
-    Pose startPose = new Pose(72, 72, Math.toRadians(0)); //72, 72, 0/180/270
+    Pose startPose = new Pose(72, 72, Math.toRadians(180)); //72, 72, 0/180/270
     Pose goalFlower = RobotConstants.redHiveFlower;
     Pose goal = RobotConstants.redHive;
     @Override
@@ -40,9 +40,18 @@ public class TurretTester extends BaseOpMode {
     public void loop() {
         super.loop();
         f.update();
+        double forward = -gamepad1.left_stick_y;
+        double lateral = -gamepad1.left_stick_x;
+        double turn = -gamepad1.right_stick_x;
+        f.manual(forward, lateral, turn);
         tm.update();
 
-        t.aim(goalFlower, f.pose(), f);
+        //if(f.pose().y() > 72){
+            t.aim(goalFlower, f.pose(), f);
+        //} else{
+        //    t.aim(goal, f.pose(), f);
+        //}
+
 
         telemetry.addData("turret ticks", t.getPosition());
         telemetry.addData("robot heading (deg)", Math.toDegrees(f.pose().heading()));
@@ -50,6 +59,8 @@ public class TurretTester extends BaseOpMode {
 
         tm.addData("turret ticks", t.getPosition());
         tm.addData("pose", f.pose());
+        tm.addData("turret aim angle", Math.toDegrees(t.tAngle));
+        tm.addData("to hive ange", Math.toDegrees(t.hAngle));
         telemetry.update();
     }
 }

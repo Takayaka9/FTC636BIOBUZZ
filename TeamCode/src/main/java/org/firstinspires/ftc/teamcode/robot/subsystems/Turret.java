@@ -35,12 +35,16 @@ public class Turret {
     private static final double TICKS_PER_RADIAN = (TICKS_PER_REV * TURRET_GEAR_RATIO) / (Math.PI * 2);
     private static final double ENCODER_RESET_THRESHOLD_TICKS = 5;
     public static double multiplier = 0;
+    public double tAngle = 0;
+    public double hAngle = 0;
     public void aim(Pose goal, Pose current, Follower f){
         double hiveAngle = Math.atan2(goal.y() - current.y(), goal.x() - current.x()); //angle of hive from robot
+        hAngle = hiveAngle;
         double robotHeading = current.heading();
         // Use the shortest signed angle so mirrored blue headings near the +/-pi wrap
         // don't send the turret to the opposite hard stop.
         double turretAngle = normalizeSigned(hiveAngle - robotHeading);// + manualAngleOffsetRadians + f.tangentialVelocity()*multiplier;
+        tAngle = turretAngle;
         //will change below based on turret limits
         double targetPos = turretAngle * TICKS_PER_RADIAN;
         turnTurret(targetPos);
