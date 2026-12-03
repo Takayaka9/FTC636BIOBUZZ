@@ -106,7 +106,7 @@ public class Turret {
 
         turretTime.reset();
 
-        double output = (error * TurretConstants.Kp) + feedforward;
+        double output = (error * TurretConstants.Kp);// + feedforward;
         output = Math.max(-TurretConstants.maxPower, Math.min(TurretConstants.maxPower, output));
 
         t.setPower(output);

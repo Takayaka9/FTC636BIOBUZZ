@@ -69,7 +69,7 @@ public class Flywheel {
         return fly.getVelocity();
     }
     public boolean nearTarget(double target){
-        return (target - fly.getVelocity()) < 80;
+        return (target - fly.getVelocity()) < 100;
     }
     public static double shootTolerance = 40; // ticks/s, both directions
     //used to gate feeding: only shoot when the flywheel is actually at speed
