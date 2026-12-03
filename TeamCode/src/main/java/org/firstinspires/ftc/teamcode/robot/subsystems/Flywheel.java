@@ -17,6 +17,11 @@ public class Flywheel {
         //fly.setDirection(DcMotorEx.Direction.REVERSE);
         lut.add(0, r1);
         lut.add(d1, r1);
+        lut.add(d2, r2);
+        lut.add(d3, r3);
+        lut.add(d4, r4);
+        lut.add(d5, r5);
+        lut.add(d6, r6);
         lut.add(1000, r6);
         lut.createLUT();
     }
@@ -65,6 +70,11 @@ public class Flywheel {
     }
     public boolean nearTarget(double target){
         return (target - fly.getVelocity()) < 80;
+    }
+    public static double shootTolerance = 40; // ticks/s, both directions
+    //used to gate feeding: only shoot when the flywheel is actually at speed
+    public boolean atSpeed(){
+        return target > 0 && Math.abs(target - fly.getVelocity()) < shootTolerance;
     }
     public static double Kp = 0.035;
     public static double Kd = 0;

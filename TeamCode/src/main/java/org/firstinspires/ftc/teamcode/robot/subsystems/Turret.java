@@ -24,7 +24,7 @@ public class Turret {
         t.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         t.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
         t.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
-       // t.setDirection(DcMotorEx.Direction.REVERSE);
+        // t.setDirection(DcMotorEx.Direction.REVERSE);
         //f = follower;
         encoderPositionOffsetTicks = 0;
         manualAngleOffsetRadians = 0;
@@ -38,16 +38,29 @@ public class Turret {
     public double tAngle = 0;
     public double hAngle = 0;
     public void aim(Pose goal, Pose current, Follower f){
+        aim(goal, current, 0);
+    }
+    /**
+     * @param goal  where to aim (for SOTM, pass the VIRTUAL hive from ShotSolver)
+     * @param current robot pose (for SOTM, pass ShotSolver.futurePose)
+     * @param robotOmega robot angular velocity (rad/s), used for feedforward
+     */
+    public void aim(Pose goal, Pose current, double robotOmega){
         double hiveAngle = Math.atan2(goal.y() - current.y(), goal.x() - current.x()); //angle of hive from robot
         hAngle = hiveAngle;
         double robotHeading = current.heading();
         // Use the shortest signed angle so mirrored blue headings near the +/-pi wrap
         // don't send the turret to the opposite hard stop.
-        double turretAngle = normalizeSigned(hiveAngle - robotHeading);// + manualAngleOffsetRadians + f.tangentialVelocity()*multiplier;
+        double turretAngle = normalizeSigned(hiveAngle - robotHeading + manualAngleOffsetRadians);
         tAngle = turretAngle;
         //will change below based on turret limits
         double targetPos = turretAngle * TICKS_PER_RADIAN;
-        turnTurret(targetPos);
+        // When the chassis spins at +omega, the turret has to spin at -omega
+        // (relative to the robot) just to keep pointing the same way.
+        turnTurret(targetPos, -robotOmega * TurretConstants.kOmega);
+    }
+    public boolean onTarget(){
+        return Math.abs(lastTurretError) < TurretConstants.aimToleranceRad * TICKS_PER_RADIAN;
     }
     public double getTurretOffset(){
         return encoderPositionOffsetTicks;
@@ -79,6 +92,9 @@ public class Turret {
     private double lastTurretError = 0;
     //pid for turret
     public void turnTurret(double tPosition) {
+        turnTurret(tPosition, 0);
+    }
+    public void turnTurret(double tPosition, double feedforward) {
         double cPosition = t.getCurrentPosition() + getTurretOffset();
         double error = tPosition - cPosition;
 
@@ -90,8 +106,8 @@ public class Turret {
 
         turretTime.reset();
 
-        double output = (error * TurretConstants.Kp);
-        output = Math.max(-0.5, Math.min(0.5, output)); //slowing it down for testing
+        double output = (error * TurretConstants.Kp) + feedforward;
+        output = Math.max(-TurretConstants.maxPower, Math.min(TurretConstants.maxPower, output));
 
         t.setPower(output);
     }
@@ -99,6 +115,11 @@ public class Turret {
     //@Configurable
     public static class TurretConstants {
         private static double Kp = 0.02; //originaly 0.03
+        // motor power per rad/s of chassis spin. Start ~1/(turret max speed in rad/s):
+        // 1150rpm motor / (97/30) ~= 37 rad/s -> ~0.027. Tune: spin in place, turret should hold.
+        public static double kOmega = 0.027;
+        public static double maxPower = 0.5; //was hardcoded 0.5 "for testing" - raise for SOTM
+        public static double aimToleranceRad = Math.toRadians(2);
         private static double Kf = -0.1;
         private static double Ki = 0;
         public static final double overrideSensitivity = 10;
@@ -107,14 +128,7 @@ public class Turret {
         private static double lowPassAlpha = 0.2;
         private static double maxChange = 0.05;
     }
-    //interpLUT for SOTM
-    InterpLUT flightTime = new InterpLUT();
+    //time-of-flight LUT for SOTM moved to robot/ShotSolver.java
     public void create(){
-        flightTime.add(0, 0.22);
-        flightTime.add(10000000, 1.02);
-        flightTime.createLUT();
-    }
-    public double getLUT(double input){
-        return flightTime.get(input);
     }
 }
