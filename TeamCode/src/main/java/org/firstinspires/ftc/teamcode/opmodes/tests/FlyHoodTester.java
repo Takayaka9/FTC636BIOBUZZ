@@ -56,11 +56,13 @@ public class FlyHoodTester extends BaseOpMode {
         telemetryManager.update();
         telemetryManager.addData("fly speed", fly.telemetry());
         telemetryManager.addData("target", flypower);
+        telemetryManager.addData("intakeRPM", i.motorRPM());
+        telemetryManager.addData("intakeTarget", Intake.intakeRPM);
         //telemetry.update();
        // hood.setPosition(position);
         fly.run(flypower);
         if(gamepad1.right_bumper){
-            i.setMotorPower(0.8);
+            i.in().schedule();
         }
         else if(gamepad1.left_bumper){
             i.setMotorPower(-1);

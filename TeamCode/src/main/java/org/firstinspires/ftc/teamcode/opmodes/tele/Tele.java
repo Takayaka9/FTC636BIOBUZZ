@@ -52,11 +52,11 @@ public class Tele extends BaseOpMode {
         robot.manual();
 
         // Flywheel only spins while gamepad 2 holds right trigger
-        if (gamepad2.right_trigger > 0.3) {
-            robot.fly.setTarget(Robot.flySpeedManual);
-        } else {
-            robot.fly.setTarget(0);
-        }
+//        if (gamepad2.right_trigger > 0.3) {
+//            robot.fly.setTarget(Robot.flySpeedManual);
+//        } else {
+//            robot.fly.setTarget(0);
+//        }
 //        if(automatic){
 //            robot.automatic();
 //        } else{
@@ -74,7 +74,7 @@ public class Tele extends BaseOpMode {
             }
             robot.stop.open().schedule();
             if (shootTimer.seconds() > shootDelay) {
-                robot.intake.setMotorPower(shootFeedPower);     // delay is over, feed the balls
+                robot.intake.in().schedule();     // delay is over, feed the balls
             } else {
                 robot.intake.stop().schedule();   // wait for the stopper to clear
             }
@@ -82,7 +82,7 @@ public class Tele extends BaseOpMode {
             wasShooting = false;
             robot.stop.close().schedule();
             if (gamepad2.right_bumper) {
-                robot.intake.setMotorPower(shootFeedPower);
+                robot.intake.in().schedule();
             } else if (gamepad2.left_trigger > 0.3) {
                 robot.intake.out().schedule();
             } else {

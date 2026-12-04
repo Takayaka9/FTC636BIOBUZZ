@@ -21,6 +21,9 @@ public class Intake {
         intaker.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         intakel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
     }
+    public double motorRPM(){
+        return intaker.getVelocity();
+    }
     public void setMotorPower(double power){
         intaker.setPower(power);
         intakel.setPower(power);
@@ -36,12 +39,13 @@ public class Intake {
         intakel.setPower(output);
     }
     //TODO: to be tuned
-    public static double Kp = 0;
+    public static double Kp = 0.001;
     public static double Kd = 0;
     public static double Kv = 0;
-    public static double Ks = 0;
+    public static double Ks = 0.005;
+    public static double intakeRPM = 3000;
     public CommandBuilder in(){
-        return instant(() -> setMotorPower(in));
+        return instant(() -> setMotorPowerPID(intakeRPM));
     }
     public CommandBuilder out(){
         return instant(() -> setMotorPower(out));
