@@ -80,7 +80,7 @@ public class Robot {
         // aim everything at the VIRTUAL hive, from where we'll be when the ball leaves
         turret.aim(solver.virtualGoal, solver.futurePose, solver.omega);
         //hood.angleHood(solver.virtualGoal, solver.futurePose);
-        fly.setTarget(solver.virtualGoal, solver.futurePose);
+        fly.run(flySpeedManual);
 
         returnData("SOTM vx", solver.vx);
         returnData("SOTM vy", solver.vy);

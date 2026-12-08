@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.util.RobotConstants;
 public class Tele extends BaseOpMode {
     Robot robot;
     Alliance a;
-    boolean automatic = false;
+    public boolean automatic = true;
     boolean wedgeDown = true;
     public static double shootDelay = 1;
     public static double slowSpeed = 0.35; // drive speed multiplier while gamepad1 right bumper is held
@@ -49,7 +49,12 @@ public class Tele extends BaseOpMode {
 
 
         robot.follower.manual(forward, lateral, turn);
-        robot.manual();
+        if(automatic) {
+            robot.automatic();
+        } else {
+            robot.manual();
+        }
+
 
         // Flywheel only spins while gamepad 2 holds right trigger
 //        if (gamepad2.right_trigger > 0.3) {
