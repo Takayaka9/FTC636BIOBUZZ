@@ -31,7 +31,7 @@ public class Robot {
     //our robot class; name to be changed
     //add all functions that require multiple subsystems that are used in both auto and tele here
     public Follower follower;
-    TelemetryManager telemetry;
+    public TelemetryManager telemetry;
     public final Flywheel fly;
     //public final Hood hood;
     public final Intake intake;
