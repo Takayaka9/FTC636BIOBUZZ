@@ -93,7 +93,7 @@ public class Robot {
     public boolean readyToShoot(){
         return turret.onTarget() && fly.atSpeed();
     }
-    public static int flySpeedManual = 1480;
+    public static int flySpeedManual = 1435;
     public void manual(){
         turret.turnTurret(0);
         //hood.setPosition(0.9);

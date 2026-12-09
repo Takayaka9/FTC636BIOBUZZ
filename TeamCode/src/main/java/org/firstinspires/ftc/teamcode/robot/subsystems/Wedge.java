@@ -14,8 +14,8 @@ public class Wedge {
     public static double down= 0.236;
     public static double up = 0;
 
-    public Wedge(HardwareMap h) {wedgeR = h.get(Servo.class, "WedgeR");
-    wedgeL = h.get(Servo.class, "WedgeL");
+    public Wedge(HardwareMap h) {wedgeR = h.get(Servo.class, "wedgeR");
+    wedgeL = h.get(Servo.class, "wedgeL");
     }
     public void setPosition(double position){
         wedgeR.setPosition(position);
