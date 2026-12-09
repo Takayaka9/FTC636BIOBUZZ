@@ -9,24 +9,23 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 @Configurable
 public class Wedge {
-    //to be renamed, ugly name
-    private Servo pivotL;
-    private Servo pivotR;
-    public static double up = 1;
-    public static double down = 0.5;
-    public Wedge(HardwareMap h){
-        pivotL = h.get(Servo.class, "wedgeL");
-        pivotR = h.get(Servo.class, "wedgeR");
+    private Servo wedgeR;
+    private Servo wedgeL;
+    public static double down= 0.236;
+    public static double up = 0;
+
+    public Wedge(HardwareMap h) {wedgeR = h.get(Servo.class, "WedgeR");
+    wedgeL = h.get(Servo.class, "WedgeL");
     }
-    public void setPos(double position){
-        pivotL.setPosition(position);
-        pivotR.setPosition(1-position);
+    public void setPosition(double position){
+        wedgeR.setPosition(position);
+        wedgeL.setPosition(1-position);
     }
-    //public Wedge(HardwareMap h){ pivotR = h.get(Servo.class, "wedgeR")};
-    public CommandBuilder up(){
-        return instant(() -> setPos(up));
+    public CommandBuilder down(){return instant(() -> setPosition(down));
     }
-    public CommandBuilder down(){
-        return instant(() -> setPos(down));
+    public CommandBuilder up(){return instant(() -> setPosition(up));
     }
+//
+
+
 }
