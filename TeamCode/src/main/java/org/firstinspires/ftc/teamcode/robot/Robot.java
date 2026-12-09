@@ -72,14 +72,16 @@ public class Robot {
     public void automatic(){
         switchSide();
         // field-relative velocity from the Pinpoint (in/s, rad/s)
-        double vx = follower.velocity().toVector2D().x();
-        double vy = follower.velocity().toVector2D().y();
-        double omega = follower.velocity().omega;
-        solver.update(follower.pose(), vx, vy, omega, hiveAim);
-
-        // aim everything at the VIRTUAL hive, from where we'll be when the ball leaves
-        turret.aim(solver.virtualGoal, solver.futurePose, solver.omega);
-        //hood.angleHood(solver.virtualGoal, solver.futurePose);
+//        double vx = follower.velocity().toVector2D().x();
+//        double vy = follower.velocity().toVector2D().y();
+//        double omega = follower.velocity().omega;
+//        solver.update(follower.pose(), vx, vy, omega, hiveAim);
+//
+//        // aim everything at the VIRTUAL hive, from where we'll be when the ball leaves
+//        turret.aim(solver.virtualGoal, solver.futurePose, solver.omega);
+//        //hood.angleHood(solver.virtualGoal, solver.futurePose);
+//        fly.run(flySpeedManual);
+        turret.aim(hiveAim, follower.pose(), follower);
         fly.run(flySpeedManual);
 
         returnData("SOTM vx", solver.vx);

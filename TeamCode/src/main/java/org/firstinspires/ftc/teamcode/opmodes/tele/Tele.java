@@ -104,6 +104,10 @@ public class Tele extends BaseOpMode {
             wedgeDown = !wedgeDown;
         }
 
+        if(gamepad1.aWasPressed()){
+            robot.follower.setPose(RobotConstants.poseTransfer);
+        }
+
         telemetry.addData("flywheel speed", robot.fly.telemetry());
         telemetry.addData("flywheel target", robot.fly.getTarget());
         telemetry.update();
