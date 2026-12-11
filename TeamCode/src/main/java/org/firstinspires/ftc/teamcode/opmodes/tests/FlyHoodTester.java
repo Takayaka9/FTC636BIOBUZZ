@@ -22,6 +22,7 @@ import org.firstinspires.ftc.teamcode.robot.subsystems.Flywheel;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystems.Stopper;
+import org.firstinspires.ftc.teamcode.robot.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.RobotConstants;
 //@Configurable
 @TeleOp
@@ -31,8 +32,9 @@ public class FlyHoodTester extends BaseOpMode {
     Flywheel fly;
     Intake i;
     Stopper s;
+    Turret t;
     public static double position = 0.9;
-    public static double flypower = 1350;
+    public static double flypower = 1435;
     TelemetryManager telemetryManager;
     DcMotorEx frontRight;
     Pose hive = RobotConstants.redHive;
@@ -43,7 +45,8 @@ public class FlyHoodTester extends BaseOpMode {
        // hood = new Hood(hardwareMap);
         fly = new Flywheel(hardwareMap);
         i = new Intake(hardwareMap);
-        //s = new Stopper(hardwareMap);
+        s = new Stopper(hardwareMap);
+        t = new Turret(hardwareMap);
         //frontRight = hardwareMap.get(DcMotorEx.class, "fr");
         telemetryManager = PanelsTelemetry.INSTANCE.getTelemetry();
         //telemetry = PanelsTelemetry.INSTANCE.getTelemetry();
@@ -61,6 +64,7 @@ public class FlyHoodTester extends BaseOpMode {
         //telemetry.update();
        // hood.setPosition(position);
         fly.run(flypower);
+        t.turnTurret(0);
         if(gamepad1.right_bumper){
             i.in().schedule();
         }
@@ -70,6 +74,13 @@ public class FlyHoodTester extends BaseOpMode {
         }
         else{
             i.setMotorPower(0);
+        }
+
+        if(gamepad1.a){
+            s.open().schedule();
+        }
+        else if(gamepad1.b){
+            s.close().schedule();
         }
 //        if(gamepad1.a){
 //            s.open().schedule();

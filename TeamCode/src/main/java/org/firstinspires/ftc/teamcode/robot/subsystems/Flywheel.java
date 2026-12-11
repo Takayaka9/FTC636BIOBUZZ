@@ -76,9 +76,9 @@ public class Flywheel {
     public boolean atSpeed(){
         return target > 0 && Math.abs(target - fly.getVelocity()) < shootTolerance;
     }
-    public static double Kp = 0.01;
+    public static double Kp = 0.02;
     public static double Kd = 0;
-    public static double Kv = 0.0003;
+    public static double Kv = 0.00028;
     public static double Ks = 0.2;
     public static double minActiveTps = 900;
     public static double maxError = 3;
