@@ -17,13 +17,13 @@ public class Wedge {
     public Wedge(HardwareMap h) {wedgeR = h.get(Servo.class, "wedgeR");
     wedgeL = h.get(Servo.class, "wedgeL");
     }
-    public void setPosition(double position){
+    public void setServoPosition(double position){
         wedgeR.setPosition(position);
         wedgeL.setPosition(1-position);
     }
-    public CommandBuilder down(){return instant(() -> setPosition(down));
+    public CommandBuilder down(){return instant(() -> setServoPosition(down));
     }
-    public CommandBuilder up(){return instant(() -> setPosition(up));
+    public CommandBuilder up(){return instant(() -> setServoPosition(up));
     }
 //
 
