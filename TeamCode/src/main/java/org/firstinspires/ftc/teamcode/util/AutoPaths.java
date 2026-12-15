@@ -59,19 +59,28 @@ public class AutoPaths {
     }
     //TODO: make paths
     public Path flower1Set(){
-        return Paths.curve(startNonFlower, flower1PickupControl1, flower1Pickup).linear(startNonFlowerAngle, flower1PickupAngle);
+        return Paths.curve(flower1Clearence, flower1PickupControl1, flower1Pickup).tangent();
+    }
+
+    public Path startToGarden(){
+        return Paths.line(startNonFlower,garden).tangent();
+    }
+
+    public Path shootToClearence(){
+        return Paths.line(startNonFlower,flower1Clearence).linear(startNonFlowerAngle, clearenceAngle);
+    }
+    public Path gardenToShoot(){
+        return Paths.line(garden,startNonFlower).reverseTangent();
     }
     public Path flower1In(){
         return Paths.line(flower1Pickup, flower1Insert);
     }
-    public Path flower1(){
-        return Paths.path(flower1Set(), flower1In());
-    }
+
     public Path flower1Out(){
         return Paths.line(flower1Insert, flower1Pickup);
     }
     public Path flower1ToShoot2(){
-        return Paths.line(flower1Pickup, shoot2).reverseTangent();
+        return Paths.line(flower1Pickup, flower2Pickup).reverseTangent();
     }
     public Path shootToFlower2(){
         return Paths.line(flower2Pickup, flower2Insert).tangent();
@@ -81,20 +90,20 @@ public class AutoPaths {
     }
     public Path turnToShoot2(){
         return Paths.line(flower2Pickup, shoot2).linear(flower2PickupAngle, shoot2Angle);
-    }
+    }//Not Necessary
     public Path flower2ToShoot2(){
         return Paths.path(flower2Out(), turnToShoot2());
-    }
+    }//Not Necessary
     public Path park(){
-        return Paths.line(shoot2, park).tangent();
+        return Paths.line(flower2Pickup, park).tangent();
     }
     public Path ramSet(){
         return Paths.line(shoot2, ram).tangent();
-    }
+    }//Not Necessary
     public Path ramRam(){
         return Paths.line(ram, ramPark).reverseTangent();
-    }
+    }// Not Necessary
     public Path ram(){
         return Paths.path(ramSet(), ramRam());
-    }
+    }// Not Necessary
 }
