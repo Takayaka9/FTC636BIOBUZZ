@@ -11,19 +11,21 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Wedge {
     private Servo wedgeR;
     private Servo wedgeL;
-    public static double down= 0.33;
-    public static double up = 0;
+    public static double downR= 0.33;
+    public static double downL = 0.67;
+    public static double upR = 0;
+    public static double upL = 1;
 
     public Wedge(HardwareMap h) {wedgeR = h.get(Servo.class, "wedgeR");
     wedgeL = h.get(Servo.class, "wedgeL");
     }
-    public void setServoPosition(double position){
-        wedgeR.setPosition(position);
-        wedgeL.setPosition(1-position);
+    public void setServoPosition(double positionR, double positionL){
+        wedgeR.setPosition(positionR);
+        wedgeL.setPosition(positionL);
     }
-    public CommandBuilder down(){return instant(() -> setServoPosition(down));
+    public CommandBuilder down(){return instant(() -> setServoPosition(downR, downL));
     }
-    public CommandBuilder up(){return instant(() -> setServoPosition(up));
+    public CommandBuilder up(){return instant(() -> setServoPosition(upR, upL));
     }
 //
 
