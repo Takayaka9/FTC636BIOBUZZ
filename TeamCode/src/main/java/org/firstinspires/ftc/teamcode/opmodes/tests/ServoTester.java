@@ -20,7 +20,8 @@ public class ServoTester extends BaseOpMode {
     //Hood hood;
     Wedge wedge;
     public static String mode = "nothing";
-    public static double position = 0;
+    public static double positionR = 0;
+    public static double positionL = 1;
     @Override
     public void init() {
         //telemetry = PanelsTelemetry.INSTANCE.getTelemetry();
@@ -31,6 +32,6 @@ public class ServoTester extends BaseOpMode {
 
     @Override
     public void loop() {
-       wedge.setServoPosition(position);
+       wedge.setServoPosition(positionR, positionL);
     }
 }
