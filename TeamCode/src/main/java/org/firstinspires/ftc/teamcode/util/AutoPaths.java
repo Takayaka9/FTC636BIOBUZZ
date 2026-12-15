@@ -10,17 +10,20 @@ import com.pedropathing.paths.Path;
 
 @Configurable
 public class AutoPaths {
-    public static double startNonFlowerX = 54; public static double startNonFlowerY = 8.7; public static double startNonFlowerAngle = Math.toRadians(90);
-    public static double flower1PickupX = 15.4495; public static double flower1PickupY = 46.9089; public static double flower1PickupAngle = Math.toRadians(180);
-    public static double flower1PickupControl1X = 46.136; public static double flower1PickupControl1Y = 46.5416; public static double flower1PickupControl1Angle = Math.toRadians(0);
-    public static double flowerInsertX = 6.5743; public static double flowerInsertY = 46.7316; public static double flowerInsertAngle = Math.toRadians(180);
+    public static double startNonFlowerX = 56; public static double startNonFlowerY = 8; public static double startNonFlowerAngle = Math.toRadians(180);
+    public static double flower1PickupX = 17.19; public static double flower1PickupY = 47.14; public static double flower1PickupAngle = Math.toRadians(180);
+    public static double flower1PickupControl1X = 50.65; public static double flower1PickupControl1Y = 45.71; public static double flower1PickupControl1Angle = Math.toRadians(0);
+    public static double flowerInsertX = 9.37; public static double flowerInsertY = 46.92; public static double flowerInsertAngle = Math.toRadians(180);
     public static double shoot1X = 47.0598; public static double shoot1Y = 118.878; public static double shoot1Angle = Math.toRadians(-113.712);
     public static double shoot2X = 47.06; public static double shoot2Y = 118.88; public static double shoot2Angle = Math.toRadians(-90);
-    public static double flower2PickupX = 47.06; public static double flower2PickupY = 118.88; public static double flower2PickupAngle = Math.toRadians(90);
-    public static double flower2InsertX = 46.8594; public static double flower2InsertY = 135.7262; public static double flower2InsertAngle = Math.toRadians(90);
-    public static double parkX = 6.84; public static double parkY = 112.6; public static double parkAngle = Math.toRadians(0);
+    public static double flower2PickupX = 48; public static double flower2PickupY = 123.64; public static double flower2PickupAngle = Math.toRadians(90);
+    public static double flower2InsertX = 48; public static double flower2InsertY = 131.64; public static double flower2InsertAngle = Math.toRadians(90);
+    public static double parkX = 9.7; public static double parkY = 116.47; public static double parkAngle = Math.toRadians(0);
     public static double ramX = 9.69; public static double ramY = 61.7;
     public static double ramParkX = 9.73; public static double ramParkY = 105.34;
+
+    public static double flower1ClearenceX = 55.95; public static double flower1ClearenceY = 14.34; public static double clearenceAngle = Math.toRadians(180);
+    public static double gardenX = 8; public static double gardenY = 7.78; public static double gardenAngle = Math.toRadians(180);
     public Pose startNonFlower;
     public Pose flower1Pickup;
     public Pose flower1PickupControl1;
@@ -30,6 +33,8 @@ public class AutoPaths {
     public Pose flower2Pickup;
     public Pose flower2Insert;
     public Pose park;
+    public Pose garden;
+    public Pose flower1Clearence;
     public Pose ram;
     public Pose ramPark;
     public AutoPaths(Alliance a) {
@@ -46,6 +51,8 @@ public class AutoPaths {
         shoot2 = factory.of(shoot2X, shoot2Y, shoot2Angle);
         flower2Pickup = factory.of(flower2PickupX, flower2PickupY, flower2PickupAngle);
         flower2Insert = factory.of(flower2InsertX, flower2InsertY, flower2InsertAngle);
+        garden = factory.of(gardenX, gardenY, gardenAngle);
+        flower1Clearence = factory.of(flower1ClearenceX, flower1ClearenceY, clearenceAngle);
         park = factory.of(parkX, parkY, parkAngle);
         ram = factory.of(ramX, ramY, 0);
         ramPark = factory.of(ramParkX, ramParkY, 0);
