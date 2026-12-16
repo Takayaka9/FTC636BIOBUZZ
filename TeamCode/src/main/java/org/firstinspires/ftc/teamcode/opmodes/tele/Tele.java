@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmodes.tele;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.opmodes.BaseOpMode;
 import org.firstinspires.ftc.teamcode.robot.Robot;
@@ -39,6 +41,13 @@ public class Tele extends BaseOpMode {
         double lateral = -gamepad1.left_stick_x;
         double turn = -gamepad1.right_stick_x;
 
+        DrivePowers powers = ManualDrive.fieldCentric(
+                -gamepad1.left_stick_y,
+                gamepad1.left_stick_x,
+                gamepad1.right_stick_x,
+                robot.follower.pose().heading()
+        );
+
 // Slow mode for precise positioning
         if (gamepad1.right_bumper) {
             forward *= slowSpeed;
@@ -49,6 +58,7 @@ public class Tele extends BaseOpMode {
 
 
         robot.follower.manual(forward, lateral, turn);
+
         if(automatic) {
             robot.automatic();
         } else {
