@@ -57,7 +57,7 @@ public class AutoPaths {
         ram = factory.of(ramX, ramY, 0);
         ramPark = factory.of(ramParkX, ramParkY, 0);
     }
-    //TODO: make paths
+    //TODO: make paths, Not true anymore
     public Path flower1Set(){
         return Paths.curve(flower1Clearence, flower1PickupControl1, flower1Pickup).tangent();
     }
