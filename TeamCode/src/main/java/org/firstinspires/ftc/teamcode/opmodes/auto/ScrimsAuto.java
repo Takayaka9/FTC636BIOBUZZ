@@ -31,7 +31,7 @@ public class ScrimsAuto extends BaseOpMode {
                 parallel(
                         r.intake.in(),
                         r.wedge.down(),
-                        r.followPath(ap.flower1())
+                        r.followPath(ap.flower1Set())
                 ),
                 waitMs(1000),
                 r.followPath(ap.flower1ToShoot2()),
