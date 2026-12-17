@@ -93,7 +93,7 @@ public class Robot {
     public boolean readyToShoot(){
         return turret.onTarget() && fly.atSpeed();
     }
-    public static int flySpeedManual = 1435;
+    public static int flySpeedManual = 1410;
     public void manual(){
         turret.turnTurret(0);
         //hood.setPosition(0.9);
@@ -123,7 +123,7 @@ public class Robot {
         RobotConstants.turretPosTransfer = turret.getPosition();
         RobotConstants.poseTransfer = follower.pose();
     }
-    public static int shootWait = 1000;
+    public static int shootWait = 500;
     public Command shoot(){
         return sequential(
                 intake.stop(),
