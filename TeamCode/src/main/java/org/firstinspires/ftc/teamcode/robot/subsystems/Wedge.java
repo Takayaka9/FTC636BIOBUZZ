@@ -11,9 +11,9 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Wedge {
     private Servo wedgeR;
     private Servo wedgeL;
-    public static double downR= 0.33;
-    public static double downL = 0.67;
-    public static double upR = 0;
+    public static double downR= 0.425;
+    public static double downL = 0.68;
+    public static double upR = 0.09;
     public static double upL = 1;
 
     public Wedge(HardwareMap h) {wedgeR = h.get(Servo.class, "wedgeR");

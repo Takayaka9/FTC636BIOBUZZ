@@ -11,13 +11,13 @@ import com.pedropathing.paths.Path;
 @Configurable
 public class AutoPaths {
     public static double startNonFlowerX = 56; public static double startNonFlowerY = 8; public static double startNonFlowerAngle = Math.toRadians(180);
-    public static double flower1PickupX = 17.19; public static double flower1PickupY = 47.14; public static double flower1PickupAngle = Math.toRadians(180);
+    public static double flower1PickupX = 20; public static double flower1PickupY = 47.14; public static double flower1PickupAngle = Math.toRadians(180);
     public static double flower1PickupControl1X = 50.65; public static double flower1PickupControl1Y = 45.71; public static double flower1PickupControl1Angle = Math.toRadians(0);
     public static double flowerInsertX = 9.37; public static double flowerInsertY = 46.92; public static double flowerInsertAngle = Math.toRadians(180);
     public static double shoot1X = 47.0598; public static double shoot1Y = 118.878; public static double shoot1Angle = Math.toRadians(-113.712);
     public static double shoot2X = 47.06; public static double shoot2Y = 118.88; public static double shoot2Angle = Math.toRadians(-90);
     public static double flower2PickupX = 48; public static double flower2PickupY = 123.64; public static double flower2PickupAngle = Math.toRadians(90);
-    public static double flower2InsertX = 48; public static double flower2InsertY = 131.64; public static double flower2InsertAngle = Math.toRadians(90);
+    public static double flower2InsertX = 48; public static double flower2InsertY = 125.64; public static double flower2InsertAngle = Math.toRadians(90);
     public static double parkX = 9.7; public static double parkY = 116.47; public static double parkAngle = Math.toRadians(0);
     public static double ramX = 9.69; public static double ramY = 61.7;
     public static double ramParkX = 9.73; public static double ramParkY = 105.34;
@@ -66,18 +66,18 @@ public class AutoPaths {
         return Paths.line(startNonFlower,garden).tangent();
     }
 
-    public Path shootToClearence(){
+    public Path shootToClearance(){
         return Paths.line(startNonFlower,flower1Clearence).linear(startNonFlowerAngle, clearenceAngle);
     }
     public Path gardenToShoot(){
         return Paths.line(garden,startNonFlower).reverseTangent();
     }
     public Path flower1In(){
-        return Paths.line(flower1Pickup, flower1Insert);
+        return Paths.line(flower1Pickup, flower1Insert).tangent();
     }
 
     public Path flower1Out(){
-        return Paths.line(flower1Insert, flower1Pickup);
+        return Paths.line(flower1Insert, flower1Pickup).reverseTangent();
     }
     public Path flower1ToShoot2(){
         return Paths.line(flower1Pickup, flower2Pickup).reverseTangent();

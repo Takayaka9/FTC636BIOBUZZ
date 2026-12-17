@@ -62,6 +62,8 @@ public class Robot {
         follower.update();
         telemetry.update();
         returnData("Pose", follower.pose());
+        turret.aim(hiveAim, follower.pose(), follower);
+        fly.setTarget(flySpeedManual);
         if (fly.getTarget() > 0) {
             fly.run(fly.getTarget());
         } else {
@@ -123,11 +125,12 @@ public class Robot {
         RobotConstants.turretPosTransfer = turret.getPosition();
         RobotConstants.poseTransfer = follower.pose();
     }
-    public static int shootWait = 500;
+    public static int shootWait = 2000;
     public Command shoot(){
         return sequential(
                 intake.stop(),
                 stop.open(),
+                waitMs(500),
                 intake.in(),
                 waitMs(shootWait),
                 intake.stop(),
