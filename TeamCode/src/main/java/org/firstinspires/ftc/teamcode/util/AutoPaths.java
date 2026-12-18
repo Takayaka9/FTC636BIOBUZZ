@@ -77,7 +77,7 @@ public class AutoPaths {
     }
 
     public Path flower1Out(){
-        return Paths.line(flower1Insert, flower1Pickup).reverseTangent();
+        return Paths.line(flower1Insert, flower1Pickup).constant(180);//if still doesn't work play around with this
     }
     public Path flower1ToShoot2(){
         return Paths.line(flower1Pickup, flower2Pickup).reverseTangent();

@@ -28,7 +28,7 @@ public class twoTipAutoAssurance extends BaseOpMode {
     private Command autoRoutine() {
         return sequential(
                 // Add mechanism commands here.
-                incrementStatus(),
+                incrementStatus(),//1
                 waitMs(2000),
                 r.shoot(),
                 r.wedge.up(),
@@ -37,13 +37,13 @@ public class twoTipAutoAssurance extends BaseOpMode {
                         r.intake.in(),
                         r.followPath(ap.startToGarden())
                 ),
-                incrementStatus(),
+                incrementStatus(),//2
                 waitMs(1000),
                 r.followPath(ap.gardenToShoot()),
                 r.intake.stop(),
                 r.shoot(),
                 r.wedge.down(),
-                incrementStatus(),
+                incrementStatus(),//3
                 r.followPath(ap.shootToClearance()),
                 waitMs(1000),
                 r.followPath(ap.flower1Set()),
@@ -53,7 +53,7 @@ public class twoTipAutoAssurance extends BaseOpMode {
                         r.intake.in(),
                         r.followPath(ap.flower1In())
                 ),
-                incrementStatus(),
+                incrementStatus(),//4
                 waitMs(1000),
                 parallel(
                         r.followPath(ap.flower1Out()),
@@ -62,7 +62,7 @@ public class twoTipAutoAssurance extends BaseOpMode {
 
                 r.followPath(ap.flower1ToShoot2()),
                 r.shoot(),
-                incrementStatus(),
+                incrementStatus(),//5
                 parallel(
                         r.wedge.down(),
                         r.intake.in(),
@@ -70,14 +70,14 @@ public class twoTipAutoAssurance extends BaseOpMode {
                 ),
                 waitMs(1000),
                 r.shoot(),
-                incrementStatus(),
+                incrementStatus(),//6
                 r.followPath(ap.flower2Out()),
                 parallel(
                         r.wedge.up(),
                         r.intake.stop(),
                         r.followPath(ap.park())
                 ),
-                incrementStatus()
+                incrementStatus()//7
         );
     }
 
